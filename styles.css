@@ -424,6 +424,27 @@ h4 {
   outline-offset: 4px;
 }
 
+.media-details[open] summary {
+  margin-bottom: 1rem;
+}
+
+.instagram-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 326px), 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+.instagram-grid .instagram-media {
+  width: calc(100% - 2px) !important;
+  min-width: min(326px, 100%) !important;
+  max-width: 540px !important;
+  margin: 0 auto 1rem !important;
+  border: 0 !important;
+  border-radius: 0.6rem !important;
+  background: #fff;
+}
+
 .contact-section {
   padding-block: 6rem;
   border-top: 1px solid var(--border);

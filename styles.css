@@ -407,6 +407,23 @@ h4 {
   font-weight: 700;
 }
 
+.media-details {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.media-details summary {
+  color: var(--accent-strong);
+  cursor: pointer;
+  font-weight: 750;
+}
+
+.media-details summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
 .contact-section {
   padding-block: 6rem;
   border-top: 1px solid var(--border);

@@ -1,13 +1,13 @@
 :root {
   color-scheme: dark;
-  --page: #111522;
-  --surface: #191f2e;
-  --surface-raised: #20283a;
-  --text: #f3f4f8;
-  --muted: #a7aec0;
-  --accent: #b7f36b;
-  --accent-strong: #d3ff9f;
-  --border: rgba(232, 238, 255, 0.13);
+  --page: #171421;
+  --surface: #211c2b;
+  --surface-raised: #2b2538;
+  --text: #f4eff9;
+  --muted: #b8afc4;
+  --accent: #c5b4d7;
+  --accent-strong: #e4d8ef;
+  --border: rgba(232, 222, 244, 0.14);
   --max-width: 1080px;
 }
 
@@ -23,7 +23,7 @@ body {
   min-width: 320px;
   margin: 0;
   background:
-    radial-gradient(ellipse at 86% 4%, rgba(119, 88, 198, 0.18), transparent 34rem),
+    radial-gradient(ellipse at 86% 4%, rgba(143, 111, 184, 0.2), transparent 34rem),
     var(--page);
   color: var(--text);
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -56,7 +56,7 @@ a:focus-visible {
   transform: translateY(-160%);
   border-radius: 0.4rem;
   background: var(--accent);
-  color: #141a12;
+  color: #281f32;
   font-weight: 700;
 }
 
@@ -164,7 +164,7 @@ h4 {
 .hero-lede {
   max-width: 680px;
   margin-bottom: 2rem;
-  color: #c5cada;
+  color: #d2cadc;
   font-size: clamp(1.15rem, 2.4vw, 1.55rem);
   line-height: 1.55;
 }
@@ -196,21 +196,21 @@ h4 {
 .button-primary {
   border-color: var(--accent);
   background: var(--accent);
-  color: #162010;
+  color: #2b2235;
 }
 
 .button-primary:hover {
   background: var(--accent-strong);
-  color: #162010;
+  color: #2b2235;
 }
 
 .button-secondary {
-  background: rgba(255, 255, 255, 0.035);
+  background: rgba(235, 224, 248, 0.035);
   color: var(--text);
 }
 
 .button-secondary:hover {
-  background: rgba(255, 255, 255, 0.09);
+  background: rgba(235, 224, 248, 0.09);
   color: var(--text);
 }
 
@@ -249,7 +249,7 @@ h4 {
 
 .prose {
   max-width: 660px;
-  color: #c5cada;
+  color: #d2cadc;
   font-size: 1.06rem;
 }
 
@@ -261,7 +261,7 @@ h4 {
   padding: 1.4rem;
   border: 1px solid var(--border);
   border-radius: 0.8rem;
-  background: rgba(255, 255, 255, 0.025);
+  background: rgba(235, 224, 248, 0.025);
 }
 
 .focus-card .eyebrow {
@@ -286,7 +286,7 @@ h4 {
   padding: 0.35rem 0.6rem;
   border: 1px solid var(--border);
   border-radius: 999px;
-  color: #d8ddeb;
+  color: #e0d8e9;
   font-size: 0.8rem;
 }
 
@@ -321,7 +321,7 @@ h4 {
   padding: clamp(1.25rem, 3vw, 2rem);
   border: 1px solid var(--border);
   border-radius: 0.9rem;
-  background: linear-gradient(145deg, rgba(32, 40, 58, 0.9), rgba(25, 31, 46, 0.88));
+  background: linear-gradient(145deg, rgba(47, 39, 61, 0.92), rgba(32, 27, 43, 0.9));
 }
 
 .project-card + .project-card {
@@ -357,7 +357,7 @@ h4 {
 .project-summary,
 .project-impact,
 .character-card p {
-  color: #c5cada;
+  color: #d2cadc;
 }
 
 .project-summary:last-of-type {
@@ -381,7 +381,7 @@ h4 {
   padding: 1rem;
   border: 1px solid var(--border);
   border-radius: 0.65rem;
-  background: rgba(9, 13, 23, 0.24);
+  background: rgba(15, 12, 21, 0.28);
 }
 
 .character-card h4 {
@@ -418,7 +418,7 @@ h4 {
 
 .contact-copy {
   max-width: 590px;
-  color: #c5cada;
+  color: #d2cadc;
 }
 
 .contact-section > .button {

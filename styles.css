@@ -80,14 +80,26 @@ a:focus-visible {
 }
 
 .wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
   color: var(--text);
-  font-size: 1.35rem;
-  font-weight: 850;
-  letter-spacing: -0.08em;
   text-decoration: none;
 }
 
-.wordmark span {
+.brand-logo {
+  width: 2rem;
+  height: 2rem;
+  object-fit: contain;
+}
+
+.wordmark-text {
+  font-size: 1.35rem;
+  font-weight: 850;
+  letter-spacing: -0.08em;
+}
+
+.wordmark-text span {
   color: var(--accent);
 }
 
@@ -270,6 +282,16 @@ h4 {
   background: rgba(235, 224, 248, 0.025);
 }
 
+.profile-portrait {
+  display: block;
+  width: 8rem;
+  height: 8rem;
+  margin: 0 auto 1.25rem;
+  border: 2px solid var(--border);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
 .focus-card .eyebrow {
   margin-bottom: 1rem;
 }
@@ -372,6 +394,42 @@ h4 {
 .project-impact {
   padding-left: 1rem;
   border-left: 2px solid var(--accent);
+  font-weight: 700;
+}
+
+.racer-gallery {
+  margin-top: 2rem;
+}
+
+.racer-gallery > h4 {
+  margin-bottom: 1rem;
+}
+
+.racer-artwork {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.racer-artwork figure {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+  background: rgba(15, 12, 21, 0.28);
+}
+
+.racer-artwork img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.racer-artwork figcaption {
+  padding: 0.7rem 0.8rem;
+  color: var(--text);
+  font-size: 0.88rem;
   font-weight: 700;
 }
 
@@ -580,6 +638,10 @@ h4 {
   }
 
   .character-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .racer-artwork {
     grid-template-columns: 1fr;
   }
 

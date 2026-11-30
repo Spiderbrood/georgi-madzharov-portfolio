@@ -87,12 +87,6 @@ a:focus-visible {
   text-decoration: none;
 }
 
-.brand-logo {
-  width: 2rem;
-  height: 2rem;
-  object-fit: contain;
-}
-
 .wordmark-text {
   font-size: 1.35rem;
   font-weight: 850;
@@ -151,6 +145,28 @@ a:focus-visible {
   color: var(--accent);
 }
 
+.hero-title-row {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.25rem, 3vw, 2.25rem);
+  margin-bottom: 1.6rem;
+}
+
+.hero-logo {
+  flex: 0 0 auto;
+  width: clamp(4rem, 11vw, 8rem);
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.hero-title-copy {
+  min-width: 0;
+}
+
+.hero-title-copy .eyebrow {
+  margin-bottom: 0.8rem;
+}
+
 h1,
 h2,
 h3,
@@ -175,6 +191,7 @@ h4 {
 
 .hero h1.portfolio-title {
   max-width: 1000px;
+  margin: 0;
   font-size: clamp(2.5rem, 5.2vw, 4.5rem);
   letter-spacing: -0.06em;
 }

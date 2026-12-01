@@ -378,7 +378,7 @@ h4 {
 }
 
 .project-artwork.speedstorm-project-art {
-  grid-template-columns: minmax(0, 14rem);
+  grid-template-columns: minmax(0, 12rem);
 }
 
 .project-artwork.speedstorm-project-art img {
@@ -603,7 +603,7 @@ h4 {
 
 .top-racers-grid .racer-spotlight {
   display: grid;
-  grid-template-columns: minmax(6rem, 48%) minmax(0, 1fr);
+  grid-template-columns: minmax(6rem, 54%) minmax(0, 1fr);
   align-items: center;
 }
 

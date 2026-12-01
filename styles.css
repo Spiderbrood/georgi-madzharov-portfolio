@@ -105,6 +105,8 @@ a:focus-visible {
 }
 
 .site-header nav {
+  flex-wrap: wrap;
+  justify-content: flex-end;
   gap: clamp(1.25rem, 4vw, 2.75rem);
 }
 
@@ -154,7 +156,7 @@ a:focus-visible {
 
 .hero-logo {
   flex: 0 0 auto;
-  width: clamp(4rem, 11vw, 8rem);
+  width: clamp(3rem, 7vw, 5rem);
   aspect-ratio: 1;
   object-fit: contain;
 }
@@ -414,21 +416,16 @@ h4 {
   font-weight: 700;
 }
 
-.racer-gallery {
-  margin-top: 2rem;
-}
-
-.racer-gallery > h4 {
-  margin-bottom: 1rem;
-}
-
-.racer-artwork {
+.project-artwork,
+.season-artwork {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
   gap: 0.8rem;
+  margin-block: 1.25rem;
 }
 
-.racer-artwork figure {
+.project-artwork figure,
+.season-artwork figure {
   min-width: 0;
   margin: 0;
   overflow: hidden;
@@ -437,17 +434,155 @@ h4 {
   background: rgba(15, 12, 21, 0.28);
 }
 
-.racer-artwork img {
+.project-artwork img {
   display: block;
   width: 100%;
-  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #100d16;
 }
 
-.racer-artwork figcaption {
+.season-artwork figure img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.project-artwork figcaption,
+.season-artwork figure figcaption {
   padding: 0.7rem 0.8rem;
   color: var(--text);
   font-size: 0.88rem;
   font-weight: 700;
+}
+
+.season-section + .season-section {
+  margin-top: 3rem;
+}
+
+.season-section > h3 {
+  margin-bottom: 1rem;
+  color: var(--accent-strong);
+  font-size: clamp(1.45rem, 3vw, 2rem);
+}
+
+.racer-spotlight {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+  background: rgba(15, 12, 21, 0.28);
+}
+
+.racer-spotlight img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.racer-spotlight-copy {
+  padding: 1rem;
+}
+
+.racer-spotlight-copy h4 {
+  margin-bottom: 0.65rem;
+  font-size: 1.05rem;
+}
+
+.racer-spotlight-copy p:last-child {
+  margin-bottom: 0;
+  color: #d2cadc;
+  font-size: 0.9rem;
+}
+
+.season-media-section {
+  margin-top: 1.5rem;
+}
+
+.season-media-section h4,
+.season-media-section h3 {
+  margin-bottom: 1rem;
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+}
+
+.season-social-posts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 0.6rem;
+  align-items: start;
+  margin-top: 1rem;
+}
+
+.season-social-posts .instagram-media {
+  width: calc(100% - 2px) !important;
+  min-width: min(260px, 100%) !important;
+  max-width: 540px !important;
+  margin: 0 auto 1rem !important;
+  border: 0 !important;
+  border-radius: 0.6rem !important;
+  background: #fff;
+}
+
+.influence-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 1rem;
+}
+
+.influence-list .project-card {
+  display: flex;
+  grid-column: auto;
+  flex-direction: column;
+  margin: 0;
+}
+
+.game-art {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin: 0 0 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+  background: #100d16;
+  object-fit: contain;
+}
+
+.game-art-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+}
+
+.game-art-grid figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.game-art-grid img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--border);
+  border-radius: 0.55rem;
+  background: #100d16;
+  object-fit: contain;
+}
+
+.game-art-grid figcaption {
+  margin-top: 0.35rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.speedstorm-card-art {
+  display: block;
+  width: min(100%, 16rem);
+  margin: 0 0 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
 }
 
 .character-grid {
@@ -492,32 +627,6 @@ h4 {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
   gap: 0.8rem;
   margin-top: 1.25rem;
-}
-
-.media-details {
-  grid-column: 1 / -1;
-  position: relative;
-  left: 50%;
-  width: min(1600px, calc(100vw - 1.5rem));
-  transform: translateX(-50%);
-  margin-top: 1.5rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--border);
-}
-
-.media-details summary {
-  color: var(--accent-strong);
-  cursor: pointer;
-  font-weight: 750;
-}
-
-.media-details summary:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 4px;
-}
-
-.media-details[open] summary {
-  margin-bottom: 1rem;
 }
 
 .media-grid {
@@ -646,11 +755,11 @@ h4 {
   }
 
   .site-header nav {
-    gap: 1rem;
+    gap: 0.45rem 0.8rem;
   }
 
   .site-header nav a {
-    font-size: 0.83rem;
+    font-size: 0.76rem;
   }
 
   .hero {
@@ -662,10 +771,6 @@ h4 {
   }
 
   .character-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .racer-artwork {
     grid-template-columns: 1fr;
   }
 

@@ -666,8 +666,21 @@ h4 {
   object-fit: contain;
 }
 
-.featured-project .game-art {
-  max-width: 18rem;
+.featured-poster-frame {
+  width: min(100%, 18rem);
+  aspect-ratio: 7 / 10;
+  margin: 0 0 1.25rem;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+  background: #100d16;
+}
+
+.featured-poster-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .game-art-grid {

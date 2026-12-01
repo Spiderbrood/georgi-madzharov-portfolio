@@ -74,27 +74,9 @@ a:focus-visible {
 .site-header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   min-height: 84px;
   border-bottom: 1px solid var(--border);
-}
-
-.wordmark {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  color: var(--text);
-  text-decoration: none;
-}
-
-.wordmark-text {
-  font-size: 1.35rem;
-  font-weight: 850;
-  letter-spacing: -0.08em;
-}
-
-.wordmark-text span {
-  color: var(--accent);
 }
 
 .site-header nav,
@@ -124,11 +106,11 @@ a:focus-visible {
 
 .hero {
   display: flex;
-  min-height: 560px;
+  min-height: 400px;
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  padding-block: 6rem 5.5rem;
+  padding-block: 4rem 3rem;
 }
 
 .eyebrow,
@@ -449,14 +431,6 @@ h4 {
   object-fit: cover;
 }
 
-.project-artwork figcaption,
-.season-artwork figure figcaption {
-  padding: 0.7rem 0.8rem;
-  color: var(--text);
-  font-size: 0.88rem;
-  font-weight: 700;
-}
-
 .season-section + .season-section {
   margin-top: 3rem;
 }
@@ -497,6 +471,24 @@ h4 {
   font-size: 0.9rem;
 }
 
+.top-racers-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.top-racers-grid .racer-spotlight {
+  display: grid;
+  grid-template-columns: minmax(5rem, 35%) minmax(0, 1fr);
+  align-items: center;
+}
+
+.top-racers-grid .racer-spotlight img {
+  height: 100%;
+}
+
+.top-racers-grid .racer-spotlight-copy {
+  padding: 0.8rem;
+}
+
 .season-media-section {
   margin-top: 1.5rem;
 }
@@ -527,7 +519,7 @@ h4 {
 
 .influence-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
   gap: 1rem;
 }
 
@@ -541,7 +533,7 @@ h4 {
 .game-art {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 4 / 5;
   margin: 0 0 1.25rem;
   border: 1px solid var(--border);
   border-radius: 0.65rem;
@@ -571,18 +563,20 @@ h4 {
   object-fit: contain;
 }
 
-.game-art-grid figcaption {
-  margin-top: 0.35rem;
-  color: var(--muted);
-  font-size: 0.78rem;
-}
-
-.speedstorm-card-art {
-  display: block;
-  width: min(100%, 16rem);
-  margin: 0 0 1.25rem;
+.recursive-embed {
+  height: clamp(28rem, 65vh, 46rem);
+  margin-top: 1.25rem;
+  overflow: hidden;
   border: 1px solid var(--border);
   border-radius: 0.65rem;
+  background: #fff;
+}
+
+.recursive-embed iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
 }
 
 .character-grid {
@@ -725,8 +719,12 @@ h4 {
   }
 
   .hero {
-    min-height: 500px;
-    padding-block: 5rem 4rem;
+    min-height: 400px;
+    padding-block: 4rem 3rem;
+  }
+
+  .top-racers-grid {
+    grid-template-columns: 1fr;
   }
 
   .about-grid {
@@ -762,8 +760,9 @@ h4 {
     font-size: 0.76rem;
   }
 
-  .hero {
-    min-height: 470px;
+  .hero.section-wrap {
+    min-height: 380px;
+    padding-block: 3rem 2.5rem;
   }
 
   .section-wrap {

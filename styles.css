@@ -8,6 +8,9 @@
   --accent: #c5b4d7;
   --accent-strong: #e4d8ef;
   --border: rgba(232, 222, 244, 0.14);
+  --link-surface: #3a3048;
+  --link-surface-hover: #4a3e5b;
+  --link-border: rgba(197, 180, 215, 0.45);
   --max-width: 1200px;
   --header-height: 56px;
 }
@@ -55,10 +58,10 @@ main a:not(.button):not(.instagram-post-link),
   align-items: center;
   justify-content: center;
   padding: 0.45rem 0.75rem;
-  border: 1px solid var(--border);
+  border: 1px solid var(--link-border);
   border-radius: 0.55rem;
-  background: var(--surface);
-  color: var(--accent-strong);
+  background: var(--link-surface);
+  color: var(--text);
   font-size: 0.9rem;
   font-weight: 650;
   line-height: 1.35;
@@ -68,8 +71,8 @@ main a:not(.button):not(.instagram-post-link),
 
 main a:not(.button):not(.instagram-post-link):hover,
 .site-footer a:not(.button):hover {
-  border-color: var(--accent);
-  background: var(--surface-raised);
+  border-color: var(--accent-strong);
+  background: var(--link-surface-hover);
   color: var(--text);
 }
 
@@ -156,17 +159,17 @@ main a:not(.button):not(.instagram-post-link):hover,
   min-height: 2rem;
   align-items: center;
   padding: 0.25rem 0.45rem;
-  border: 1px solid var(--border);
+  border: 1px solid var(--link-border);
   border-radius: 0.45rem;
-  background: rgba(43, 37, 56, 0.55);
+  background: var(--link-surface);
   line-height: 1.2;
   text-decoration: none;
   transition: background-color 150ms ease, border-color 150ms ease;
 }
 
 .site-header nav a:hover {
-  border-color: var(--accent);
-  background: var(--surface-raised);
+  border-color: var(--accent-strong);
+  background: var(--link-surface-hover);
 }
 
 .hero {
@@ -177,7 +180,11 @@ main a:not(.button):not(.instagram-post-link):hover,
 }
 
 .hero.portfolio-hero {
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+  grid-template-columns: 1fr;
+}
+
+.hero.favourite-games-hero {
+  grid-template-columns: 1fr;
 }
 
 .eyebrow,
@@ -254,7 +261,7 @@ h4 {
 .hero-feature-art {
   display: block;
   justify-self: end;
-  width: min(100%, 18rem);
+  width: min(100%, 20rem);
   height: auto;
   border: 1px solid var(--border);
   border-radius: 0.8rem;
@@ -499,7 +506,7 @@ h4 {
 
 .season-artwork {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
   gap: 0.8rem;
   margin-block: 1.25rem;
 }
@@ -539,34 +546,6 @@ h4 {
   font-size: clamp(1.45rem, 3vw, 2rem);
 }
 
-h3[id^="season-"] {
-  scroll-margin-top: calc(var(--header-height) + 4rem);
-}
-
-.season-nav {
-  position: sticky;
-  z-index: 20;
-  top: var(--header-height);
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.5rem;
-  width: min(var(--max-width), calc(100% - 3rem));
-  margin: 0 auto 1.5rem;
-  padding: 0.5rem;
-  border: 1px solid var(--border);
-  border-radius: 0.7rem;
-  background: rgba(23, 20, 33, 0.96);
-  backdrop-filter: blur(12px);
-}
-
-.season-nav a {
-  padding: 0.3rem 0.65rem;
-  border-radius: 0.4rem;
-  font-size: 14px;
-  text-decoration: none;
-}
-
 .racer-spotlight {
   min-width: 0;
   overflow: hidden;
@@ -603,7 +582,7 @@ h3[id^="season-"] {
 
 .top-racers-grid .racer-spotlight {
   display: grid;
-  grid-template-columns: minmax(5rem, 35%) minmax(0, 1fr);
+  grid-template-columns: minmax(5rem, 40%) minmax(0, 1fr);
   align-items: center;
 }
 
@@ -627,9 +606,20 @@ h3[id^="season-"] {
 
 .season-social-posts {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr));
-  gap: 0.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 326px), 1fr));
+  gap: 1rem;
+  align-items: start;
   margin-top: 0.75rem;
+}
+
+.season-social-posts .instagram-media {
+  width: calc(100% - 2px) !important;
+  min-width: min(326px, 100%) !important;
+  max-width: 540px !important;
+  margin: 0 auto !important;
+  border: 0 !important;
+  border-radius: 0.65rem !important;
+  background: #fff;
 }
 
 .influence-list {
@@ -664,16 +654,6 @@ h3[id^="season-"] {
   object-fit: contain;
 }
 
-.speedstorm-card-art {
-  display: block;
-  width: min(100%, 11rem);
-  aspect-ratio: 2 / 3;
-  margin: 0 0 1.25rem;
-  border: 1px solid var(--border);
-  border-radius: 0.65rem;
-  object-fit: cover;
-}
-
 .game-art-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -706,11 +686,18 @@ h3[id^="season-"] {
   min-height: 44px;
   align-items: center;
   padding: 0.6rem 0.8rem;
-  border: 1px solid var(--border);
+  border: 1px solid var(--link-border);
   border-radius: 0.55rem;
-  background: var(--surface);
+  background: var(--link-surface);
+  color: var(--text);
   font-size: 0.9rem;
   text-decoration: none;
+}
+
+.instagram-post-link:hover {
+  border-color: var(--accent-strong);
+  background: var(--link-surface-hover);
+  color: var(--text);
 }
 
 .recursive-embed {
@@ -895,9 +882,6 @@ h3[id^="season-"] {
     grid-column: auto;
   }
 
-  .season-nav {
-    width: min(var(--max-width), calc(100% - 2rem));
-  }
 }
 
 @media (max-width: 900px) {
@@ -993,14 +977,8 @@ h3[id^="season-"] {
     justify-self: center;
   }
 
-  .season-nav {
-    gap: 0.25rem;
-    padding: 0.4rem;
-  }
-
-  .season-nav a {
-    padding-inline: 0.5rem;
-    font-size: 13px;
+  .season-artwork {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
   }
 
   .section-wrap {

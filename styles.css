@@ -360,9 +360,25 @@ h4 {
 
 .about-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(250px, 0.8fr);
+  grid-template-columns: minmax(250px, 0.8fr) minmax(0, 1.5fr);
   gap: clamp(2rem, 7vw, 6rem);
   align-items: start;
+}
+
+.about-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-top: 2rem;
+}
+
+.speedstorm-project-art {
+  grid-template-columns: minmax(0, 20rem);
+}
+
+.project-artwork.speedstorm-project-art img {
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
 }
 
 .prose {
@@ -1014,5 +1030,262 @@ h4 {
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
+  }
+}
+
+.speedstorm-page {
+  --page: #10131d;
+  --surface: #181e2a;
+  --surface-raised: #202a37;
+  --text: #f3f5f2;
+  --muted: #9da9b4;
+  --accent: #d7ff4f;
+  --accent-strong: #e8ff9d;
+  --border: rgba(215, 255, 79, 0.2);
+  --link-surface: #202a37;
+  --link-surface-hover: #2a3746;
+  --link-border: rgba(215, 255, 79, 0.42);
+  background:
+    radial-gradient(ellipse at 82% 0%, rgba(35, 75, 98, 0.38), transparent 38rem),
+    linear-gradient(135deg, rgba(215, 255, 79, 0.025) 25%, transparent 25%) 0 0 / 32px 32px,
+    var(--page);
+  font-family: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+.speedstorm-page .site-header {
+  background: rgba(16, 19, 29, 0.94);
+}
+
+.speedstorm-page .site-header nav a,
+.speedstorm-page main a:not(.button):not(.instagram-post-link),
+.speedstorm-page .site-footer a:not(.button) {
+  border-radius: 2px;
+}
+
+.speedstorm-page .hero.section-wrap {
+  position: relative;
+  isolation: isolate;
+  grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.7fr);
+  align-items: center;
+  gap: clamp(2.5rem, 7vw, 7rem);
+  min-height: min(680px, calc(100vh - var(--header-height)));
+  padding-block: clamp(3.5rem, 8vw, 7rem);
+  border-bottom: 1px solid var(--border);
+}
+
+.speedstorm-page .hero.section-wrap::before {
+  position: absolute;
+  z-index: -1;
+  top: 12%;
+  right: 3%;
+  width: min(46vw, 34rem);
+  aspect-ratio: 1;
+  border: 1px solid rgba(215, 255, 79, 0.08);
+  content: "";
+  transform: rotate(45deg);
+}
+
+.speedstorm-page .hero .eyebrow,
+.speedstorm-page .section-heading .eyebrow {
+  color: var(--accent);
+}
+
+.speedstorm-page .hero h1,
+.speedstorm-page .section-heading h2,
+.speedstorm-page .season-section > h3,
+.speedstorm-page .season-media-section h4,
+.speedstorm-page .racer-spotlight-copy h4 {
+  font-family: "Barlow Condensed", Impact, sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.speedstorm-page .hero h1 {
+  max-width: 10ch;
+  font-size: clamp(3.5rem, 8vw, 7.5rem);
+  line-height: 0.91;
+  letter-spacing: -0.035em;
+  white-space: normal;
+}
+
+.speedstorm-page .hero h1 span {
+  color: var(--accent);
+}
+
+.speedstorm-page .hero-lede {
+  max-width: 34rem;
+  color: #c1ccd3;
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+}
+
+.speedstorm-page .hero-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.speedstorm-page .hero-note::before {
+  width: 1.5rem;
+  height: 2px;
+  background: var(--accent);
+  content: "";
+}
+
+.speedstorm-page .button {
+  border-radius: 2px;
+  text-transform: uppercase;
+  letter-spacing: 0.035em;
+}
+
+.speedstorm-page .button-primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #12171d;
+}
+
+.speedstorm-page .hero-feature-art {
+  width: min(100%, 25rem);
+  border: 1px solid rgba(243, 245, 242, 0.25);
+  border-radius: 0;
+  box-shadow: 12px 12px 0 rgba(215, 255, 79, 0.85);
+}
+
+.speedstorm-page #main > .section-wrap:not(.hero) {
+  padding-block: clamp(3rem, 6vw, 5rem);
+}
+
+.speedstorm-page .section-heading {
+  margin-bottom: 2rem;
+}
+
+.speedstorm-page .section-heading h2 {
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  letter-spacing: -0.015em;
+}
+
+.speedstorm-page .project-card {
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border: 1px solid rgba(243, 245, 242, 0.14);
+  border-left: 4px solid var(--accent);
+  border-radius: 0;
+  background: linear-gradient(110deg, rgba(32, 42, 55, 0.98), rgba(24, 30, 42, 0.88));
+}
+
+.speedstorm-page .project-summary,
+.speedstorm-page .project-impact,
+.speedstorm-page .racer-spotlight-copy p:last-child {
+  color: #c1ccd3;
+}
+
+.speedstorm-page .project-impact {
+  border-color: var(--accent);
+}
+
+.speedstorm-page .season-section + .season-section {
+  margin-top: clamp(3rem, 7vw, 5.5rem);
+}
+
+.speedstorm-page .season-section > h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+  margin-bottom: 1.35rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: 0;
+}
+
+.speedstorm-page .season-artwork {
+  gap: 1rem;
+  margin-block: 1.5rem;
+}
+
+.speedstorm-page .season-artwork figure,
+.speedstorm-page .racer-spotlight,
+.speedstorm-page .video-card {
+  border: 1px solid rgba(243, 245, 242, 0.14);
+  border-radius: 0;
+  background: var(--surface);
+}
+
+.speedstorm-page .season-artwork figure,
+.speedstorm-page .racer-spotlight {
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+
+.speedstorm-page .season-artwork figure:hover,
+.speedstorm-page .racer-spotlight:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+}
+
+.speedstorm-page .season-artwork figure img,
+.speedstorm-page .racer-spotlight img {
+  background: #141a23;
+}
+
+.speedstorm-page .racer-spotlight-copy {
+  padding: 1rem 1.1rem 1.2rem;
+}
+
+.speedstorm-page .racer-spotlight-copy h4 {
+  margin-bottom: 0.5rem;
+  font-size: 1.55rem;
+  letter-spacing: 0.015em;
+}
+
+.speedstorm-page .racer-spotlight-copy .eyebrow {
+  color: var(--accent);
+}
+
+.speedstorm-page .season-media-section h4 {
+  color: var(--accent);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  letter-spacing: 0.015em;
+}
+
+.speedstorm-page .video-card {
+  padding: 0.6rem;
+}
+
+.speedstorm-page .video-frame {
+  border-radius: 0;
+}
+
+.speedstorm-page .media-caption {
+  padding-inline: 0.25rem;
+}
+
+.speedstorm-page .site-footer {
+  border-color: var(--border);
+}
+
+@media (max-width: 900px) {
+  .speedstorm-page .hero.section-wrap {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .speedstorm-page .hero-feature-art {
+    justify-self: start;
+    width: min(70%, 22rem);
+  }
+}
+
+@media (max-width: 560px) {
+  .speedstorm-page .hero h1 {
+    font-size: clamp(3rem, 16vw, 5rem);
+  }
+
+  .speedstorm-page .hero-feature-art {
+    justify-self: center;
+    width: min(78%, 20rem);
   }
 }

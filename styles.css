@@ -74,7 +74,8 @@ a:focus-visible {
 .site-header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
+  gap: clamp(0.65rem, 2vw, 1.5rem);
   min-height: 84px;
   border-bottom: 1px solid var(--border);
 }
@@ -254,7 +255,7 @@ h4 {
 
 .hero.portfolio-hero {
   min-height: 0;
-  padding-block: 3rem 2rem;
+  padding-block: 0 2rem;
 }
 
 .portfolio-hero .hero-lede {
@@ -553,7 +554,7 @@ h4 {
 
 .influence-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 1rem;
 }
 
@@ -759,7 +760,7 @@ h4 {
 
   .hero.portfolio-hero {
     min-height: 0;
-    padding-block: 3rem 2rem;
+    padding-block: 0 2rem;
   }
 
   .top-racers-grid {
@@ -806,7 +807,7 @@ h4 {
 
   .hero.portfolio-hero {
     min-height: 0;
-    padding-block: 2.5rem 1.75rem;
+    padding-block: 0 1.75rem;
   }
 
   .season-artwork.balanced-five {
